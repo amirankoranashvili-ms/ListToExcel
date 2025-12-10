@@ -3,38 +3,48 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class ReflectionHandler {
+public class ReflectionHandler<T> {
 
-    public static List<Field> getClassFields(Class<?> clazz) {
+    private final Class<T> clazz;
+    private final List<Field> fields;
 
+    public ReflectionHandler(Class<T> clazz) {
+        this.clazz = clazz;
+        this.fields = collectFields();
+    }
+
+
+    private List<Field> collectFields() {
+        Class<? super T> currClass = clazz;
         List<Field> fields = new ArrayList<>();
-        String className = clazz.getName();
 
-        while (!"java.lang.Object".equals(className)) {
-            fields.addAll(0, Arrays.stream(clazz.getDeclaredFields()).toList());
-
-            clazz = clazz.getSuperclass();
-            className = clazz.getName();
+        while (currClass != Object.class) {
+            fields.addAll(0, Arrays.asList(currClass.getDeclaredFields()));
+            currClass = currClass.getSuperclass();
         }
 
         fields.forEach(f -> f.setAccessible(true));
-
         return fields;
     }
 
-    public static String[] getClassFieldNames(Class<?> clazz) {
-        return getClassFields(clazz).stream()
+    public List<Field> getFields() {
+        return fields;
+    }
+
+    public String[] getFieldNames() {
+        return fields.stream()
                 .map(Field::getName)
                 .toArray(String[]::new);
     }
 
-    public static String[] getObjectFieldValues(Object o) {
-        Field[] fields = getClassFields(o.getClass()).toArray(new Field[0]);
-        String[] values = new String[fields.length];
+    public String[] getObjectFieldValues(Object o) {
+        if (!clazz.isInstance(o)) throw new IllegalArgumentException("Object is of wrong type.");
 
-        for (int i = 0; i < fields.length; i++) {
+        String[] values = new String[fields.size()];
+        for (int i = 0; i < fields.size(); i++) {
             try {
-                values[i] = fields[i].get(o).toString();
+                Object value = fields.get(i).get(o);
+                values[i] = (value == null) ? "null" : value.toString();
             } catch (IllegalAccessException e) {
                 throw new RuntimeException(e);
             }
