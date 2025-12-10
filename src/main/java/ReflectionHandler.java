@@ -26,7 +26,7 @@ public class ReflectionHandler {
         fields.forEach(f -> f.setAccessible(true));
         return fields;
     }
-    
+
     @SuppressWarnings("unused")
     public List<Field> getFields() {
         return fields;
