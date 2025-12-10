@@ -1,21 +1,23 @@
+import entities.Manager;
+
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class ReflectionHandler<T> {
+public class ReflectionHandler {
 
-    private final Class<T> clazz;
+    private final Class<?> clazz;
     private final List<Field> fields;
 
-    public ReflectionHandler(Class<T> clazz) {
+    public ReflectionHandler(Class<?> clazz) {
         this.clazz = clazz;
         this.fields = collectFields();
     }
 
 
     private List<Field> collectFields() {
-        Class<? super T> currClass = clazz;
+        Class<?> currClass = clazz;
         List<Field> fields = new ArrayList<>();
 
         while (currClass != Object.class) {
