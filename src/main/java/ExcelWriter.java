@@ -1,4 +1,5 @@
 import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.streaming.SXSSFWorkbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.File;
@@ -14,7 +15,7 @@ public class ExcelWriter implements AutoCloseable {
     private int rowPointer;
 
     public ExcelWriter() {
-        this.workbook = new XSSFWorkbook();
+        this.workbook = new SXSSFWorkbook();
     }
 
     public void addSheet(String sheetTitle) {
