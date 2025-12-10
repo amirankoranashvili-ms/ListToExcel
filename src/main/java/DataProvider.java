@@ -2,7 +2,6 @@ import entities.Manager;
 import net.datafaker.Faker;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class DataProvider {
