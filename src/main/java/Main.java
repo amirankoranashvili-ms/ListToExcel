@@ -49,6 +49,7 @@ public class Main {
             }
 
             log("Data written");
+            log("Saving file..");
             writer.save(DIR_PATH + filename);
             log("File saved");
 
